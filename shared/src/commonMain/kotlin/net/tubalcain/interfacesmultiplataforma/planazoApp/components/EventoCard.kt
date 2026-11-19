@@ -17,10 +17,27 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
+
+/**
+ * Muestra una tarjeta con la información de un evento.
+ *
+ * Permite personalizar los colores y mostrar
+ * u ocultar la descripción del evento.
+ *
+ * @param evento Evento que se mostrará.
+ * @param onClick Acción al pulsar la tarjeta.
+ * @param modifier Modificadores de Compose.
+ * @param mostrarDescripcion Indica si se muestra la descripción.
+ * @param colorFondo Color de fondo de la tarjeta.
+ * @param colorCategoria Color del texto de la categoría.
+ */
 
 @Composable
 fun EventoCard(
@@ -36,7 +53,12 @@ fun EventoCard(
     Card(
         modifier = modifier
             .widthIn(max = 850.dp)
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            .semantics {
+                stateDescription =
+                    "Evento: ${evento.nombre}, " +
+                            "categoría: ${evento.categoria}"
+            },
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
@@ -52,7 +74,11 @@ fun EventoCard(
         ) {
             Text(
                 text = evento.emoji,
-                fontSize = 36.sp
+                fontSize = 36.sp,
+                modifier = Modifier.semantics {
+                    contentDescription =
+                        "Evento de categoría ${evento.categoria}"
+                }
             )
 
             Column(

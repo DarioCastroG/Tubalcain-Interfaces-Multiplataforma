@@ -1,6 +1,5 @@
-package net.tubalcain.interfacesmultiplataforma
+package net.tubalcain.interfacesmultiplataforma.planazoApp.screens
 
-import BotonLimpiarFiltros
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +15,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
@@ -37,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+<<<<<<< HEAD:shared/src/commonMain/kotlin/net/tubalcain/interfacesmultiplataforma/PlanazoApp.kt
 
 //Clase evento modifica para que pueda tener un subtítulo con valor por defecto
 data class Evento(
@@ -48,6 +47,22 @@ data class Evento(
     val subtitulo: String = "Subtítulo del evento",
     var destacado: Boolean = false
 )
+=======
+import net.tubalcain.interfacesmultiplataforma.planazoApp.components.BotonLimpiarFiltros
+import net.tubalcain.interfacesmultiplataforma.planazoApp.components.BuscadorEventos
+import net.tubalcain.interfacesmultiplataforma.planazoApp.components.CategoriaChip
+import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoHorizontal
+import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoVertical
+import net.tubalcain.interfacesmultiplataforma.planazoApp.components.EventoCard
+import net.tubalcain.interfacesmultiplataforma.planazoApp.components.PanelContenido
+import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploAnimacion
+import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploClickable
+import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploCombinedClickable
+import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploModifiers
+import net.tubalcain.interfacesmultiplataforma.planazoApp.logic.filtrarEventos
+import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
+import net.tubalcain.interfacesmultiplataforma.planazoApp.theme.PlanazoTheme
+>>>>>>> 5086186192c13de07cc3aead4e4156966fc91199:shared/src/commonMain/kotlin/net/tubalcain/interfacesmultiplataforma/planazoApp/screens/PlanazoApp.kt
 
 @Composable
 fun PlanazoApp() {
@@ -113,17 +128,19 @@ fun PlanazoApp() {
     var inscrito by remember { mutableStateOf(false) }
 
     // FILTRADO
-    val eventosFiltrados = eventos.filter { evento ->
-        evento.nombre.contains(busqueda, ignoreCase = true) &&
-                (categoriaElegida == "Todos" ||
-                        evento.categoria == categoriaElegida)
-    }
+
+    val eventosFiltrados = filtrarEventos(
+        eventos = eventos,
+        busqueda = busqueda,
+        categoriaElegida = categoriaElegida
+    )
+
 
     // SNACKBAR
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    MaterialTheme {
+    PlanazoTheme {
 
         Scaffold(
             snackbarHost = {
@@ -260,14 +277,39 @@ fun PlanazoApp() {
                     }
 
                     item {
-                        Text(
-                            text = "Eventos encontrados: " +
-                                    eventosFiltrados.size,
-                            color = Color.LightGray,
+                        DatoRapidoHorizontal(
+                            etiqueta = "Eventos encontrados:",
+                            valor = eventosFiltrados.size.toString(),
                             modifier = Modifier
                                 .widthIn(max = 850.dp)
                                 .fillMaxWidth()
                         )
+                    }
+
+                    item {
+                        EjemploModifiers()
+                    }
+
+                    item {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            EjemploClickable()
+                            EjemploCombinedClickable()
+                        }
+                    }
+
+                    item {
+                        PanelContenido(
+                            titulo = "Ejemplos de componentes",
+                            modifier = Modifier.widthIn(max = 850.dp)
+                        ) {
+                            Text(
+                                text = "Un panel puede contener cualquier componente."
+                            )
+
+                            EjemploAnimacion()
+                        }
                     }
 
 
@@ -276,6 +318,10 @@ fun PlanazoApp() {
                         EventoCard(
                             evento = evento,
                             mostrarDescripcion = mostrarDescripciones,
+                            colorFondo = if (evento.categoria == "Música")
+                                Color(0xFF7B2FF7)
+                            else
+                                Color(0xFF252535),
                             onClick = {
                                 eventoSeleccionado = evento
                                 pantalla = "detalle"
@@ -330,11 +376,21 @@ fun PlanazoApp() {
                                     fontWeight = FontWeight.Bold
                                 )
 
-                                Text(
-                                    evento.fecha,
-                                    color = morado,
-                                    fontSize = 18.sp
-                                )
+
+                                PanelContenido(
+                                    titulo = "Información del evento"
+                                ) {
+                                    DatoRapidoVertical(
+                                        etiqueta = "Categoría",
+                                        valor = evento.categoria
+                                    )
+
+                                    DatoRapidoVertical(
+                                        etiqueta = "Fecha y hora",
+                                        valor = evento.fecha
+                                    )
+                                }
+
 
                                 Text(
                                     evento.descripcion,

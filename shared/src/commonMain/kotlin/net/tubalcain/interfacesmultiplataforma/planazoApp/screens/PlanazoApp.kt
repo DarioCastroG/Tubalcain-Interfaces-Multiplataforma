@@ -35,19 +35,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
-<<<<<<< HEAD:shared/src/commonMain/kotlin/net/tubalcain/interfacesmultiplataforma/PlanazoApp.kt
-
-//Clase evento modifica para que pueda tener un subtítulo con valor por defecto
-data class Evento(
-    val nombre: String,
-    val categoria: String,
-    val fecha: String,
-    val emoji: String,
-    val descripcion: String,
-    val subtitulo: String = "Subtítulo del evento",
-    var destacado: Boolean = false
-)
-=======
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.BotonLimpiarFiltros
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.BuscadorEventos
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.CategoriaChip
@@ -62,7 +49,6 @@ import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploModifi
 import net.tubalcain.interfacesmultiplataforma.planazoApp.logic.filtrarEventos
 import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
 import net.tubalcain.interfacesmultiplataforma.planazoApp.theme.PlanazoTheme
->>>>>>> 5086186192c13de07cc3aead4e4156966fc91199:shared/src/commonMain/kotlin/net/tubalcain/interfacesmultiplataforma/planazoApp/screens/PlanazoApp.kt
 
 @Composable
 fun PlanazoApp() {

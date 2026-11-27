@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
 import kotlin.Boolean
 
 //Muestra una tarjeta con esta función en vez del EventoCard cuando el evento esté destacado

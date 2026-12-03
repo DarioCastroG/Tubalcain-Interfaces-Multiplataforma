@@ -15,6 +15,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
@@ -35,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
+import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploAnimacion
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.BotonLimpiarFiltros
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.BuscadorEventos
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.CategoriaChip
@@ -42,11 +44,10 @@ import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoH
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoVertical
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.EventoCard
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.PanelContenido
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploAnimacion
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploClickable
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploCombinedClickable
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploModifiers
+<<<<<<< HEAD
 import net.tubalcain.interfacesmultiplataforma.planazoApp.logic.filtrarEventos
+=======
+>>>>>>> Tarea4
 import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
 import net.tubalcain.interfacesmultiplataforma.planazoApp.theme.PlanazoTheme
 
@@ -112,15 +113,23 @@ fun PlanazoApp() {
     var nombre by remember { mutableStateOf("") }
     var correo by remember { mutableStateOf("") }
     var inscrito by remember { mutableStateOf(false) }
+    var errorCorreo by remember { mutableStateOf(false) }
 
     // FILTRADO
-
+<<<<<<< HEAD
     val eventosFiltrados = filtrarEventos(
         eventos = eventos,
         busqueda = busqueda,
         categoriaElegida = categoriaElegida
     )
 
+=======
+    val eventosFiltrados = eventos.filter { evento ->
+        evento.nombre.contains(busqueda, ignoreCase = true) &&
+                (categoriaElegida == "Todos" ||
+                        evento.categoria == categoriaElegida)
+    }
+>>>>>>> Tarea4
 
     // SNACKBAR
     val snackbarHostState = remember { SnackbarHostState() }
@@ -272,31 +281,35 @@ fun PlanazoApp() {
                         )
                     }
 
-                    item {
+<<<<<<< HEAD
+                    /*item {
                         EjemploModifiers()
-                    }
+                    }*/
 
-                    item {
+                    /*item {
                         Column(
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             EjemploClickable()
                             EjemploCombinedClickable()
                         }
-                    }
+                    }*/
+=======
 
-                    item {
-                        PanelContenido(
-                            titulo = "Ejemplos de componentes",
-                            modifier = Modifier.widthIn(max = 850.dp)
-                        ) {
-                            Text(
-                                text = "Un panel puede contener cualquier componente."
-                            )
+>>>>>>> Tarea4
 
-                            EjemploAnimacion()
-                        }
-                    }
+                    /* item {
+                         PanelContenido(
+                             titulo = "Ejemplos de componentes",
+                             modifier = Modifier.widthIn(max = 850.dp)
+                         ) {
+                             Text(
+                                 text = "Un panel puede contener cualquier componente."
+                             )
+
+                             EjemploAnimacion()
+                         }
+                     }*/
 
 
                     // LISTA DE EVENTOS
@@ -315,7 +328,10 @@ fun PlanazoApp() {
                                 nombre = ""
                                 correo = ""
                                 inscrito = false
-                            }
+                            },
+                            //Solo es para que compile, aqui no se usa esto
+                            clickFavorito = {},
+                            estadoFavorito = false
                         )
                     }
 
@@ -413,25 +429,26 @@ fun PlanazoApp() {
                                     )
                                 )
 
+
                                 OutlinedTextField(
                                     value = correo,
                                     onValueChange = {
                                         correo = it
+                                        errorCorreo = false
                                     },
                                     label = {
                                         Text("Correo electrónico")
                                     },
+                                    isError = errorCorreo,
+                                    supportingText = {
+                                        if (errorCorreo) {
+                                            Text(
+                                                "Introduce un correo válido, por ejemplo nombre@dominio.es"
+                                            )
+                                        }
+                                    },
                                     modifier = Modifier.fillMaxWidth(),
-                                    singleLine = true,
-                                    colors = OutlinedTextFieldDefaults.colors(
-                                        focusedTextColor = Color.White,
-                                        unfocusedTextColor = Color.White,
-                                        cursorColor = Color.White,
-                                        focusedLabelColor = morado,
-                                        unfocusedLabelColor = Color.LightGray,
-                                        focusedBorderColor = morado,
-                                        unfocusedBorderColor = Color.Gray
-                                    )
+                                    singleLine = true
                                 )
 
                                 Button(
@@ -445,15 +462,12 @@ fun PlanazoApp() {
                                                 }
 
                                                 correo.isBlank() -> {
-                                                    snackbarHostState.showSnackbar(
-                                                        "Introduce tu correo electrónico"
-                                                    )
+                                                    errorCorreo = true
                                                 }
 
-                                                !correo.contains("@") -> {
-                                                    snackbarHostState.showSnackbar(
-                                                        "Introduce un correo electrónico válido"
-                                                    )
+                                                !Regex("""^[^\s@]+@[^\s@]+\.[^\s@]+$""")
+                                                    .matches(correo.trim()) -> {
+                                                    errorCorreo = true
                                                 }
 
                                                 else -> {

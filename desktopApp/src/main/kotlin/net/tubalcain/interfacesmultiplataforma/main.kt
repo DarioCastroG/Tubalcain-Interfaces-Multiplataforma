@@ -10,6 +10,14 @@ fun main() = application {
         onCloseRequest = ::exitApplication,
         title = "InterfacesMultiplataforma",
     ) {
+<<<<<<< HEAD
         PlanazoAppTarea5()
+=======
+<<<<<<< HEAD
+       PlanazoAppTarea()
+=======
+        PlanazoApp()
+>>>>>>> 633144dfda570a09fb900c47e6d4d9eade5800ab
+>>>>>>> Tarea4
     }
 }

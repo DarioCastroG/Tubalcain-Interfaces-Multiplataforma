@@ -1,7 +1,9 @@
 package net.tubalcain.interfacesmultiplataforma.planazoApp.components
 
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,27 +19,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
-
-/**
- * Muestra una tarjeta con la información de un evento.
- *
- * Permite personalizar los colores y mostrar
- * u ocultar la descripción del evento.
- *
- * @param evento Evento que se mostrará.
- * @param onClick Acción al pulsar la tarjeta.
- * @param modifier Modificadores de Compose.
- * @param mostrarDescripcion Indica si se muestra la descripción.
- * @param colorFondo Color de fondo de la tarjeta.
- * @param colorCategoria Color del texto de la categoría.
- */
 
 @Composable
 fun EventoCard(
@@ -45,24 +30,30 @@ fun EventoCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     mostrarDescripcion: Boolean = false,
+    modoCompacto: Boolean = false,
+    clickFavorito: () -> Unit,
+    estadoFavorito: Boolean,
     colorFondo: Color = Color(0xFF252535),
+    colorFavorito : Color = Color(0xFF3863FF),
     colorCategoria: Color = Color(0xFFB5A2FF)
 ) {
+
     val morado = MaterialTheme.colorScheme.primary
 
+    //Añado el modificador animateContentSize para hacer el cambio de tamaño más natural
     Card(
         modifier = modifier
             .widthIn(max = 850.dp)
             .fillMaxWidth()
-            .semantics {
-                stateDescription =
-                    "Evento: ${evento.nombre}, " +
-                            "categoría: ${evento.categoria}"
-            },
+            .animateContentSize(),
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
-            containerColor = colorFondo
+            containerColor =
+                if(estadoFavorito)
+                    colorFavorito
+                else
+                    colorFondo
         )
     ) {
         Row(
@@ -74,43 +65,69 @@ fun EventoCard(
         ) {
             Text(
                 text = evento.emoji,
-                fontSize = 36.sp,
-                modifier = Modifier.semantics {
-                    contentDescription =
-                        "Evento de categoría ${evento.categoria}"
-                }
+                fontSize = 36.sp
             )
-
-            Column(
-                modifier = Modifier.weight(1f)
+            //Si está en modo compacto, el resto de parámetros permanecen ocultos
+            AnimatedVisibility(
+                visible = !modoCompacto,
             ) {
-                Text(
-                    text = evento.nombre,
-                    color = Color.White,
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Text(
-                    text = evento.categoria,
-                    color = colorCategoria
-                )
-
-                Text(
-                    text = evento.fecha,
-                    color = Color.LightGray
-                )
-
-                AnimatedVisibility(
-                    visible = mostrarDescripcion
+                Column(
+                    modifier = Modifier.weight(1f)
                 ) {
                     Text(
-                        text = evento.descripcion,
-                        color = Color.LightGray,
-                        modifier = Modifier.padding(top = 8.dp)
+                        text = evento.nombre,
+                        color = Color.White,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+
+
+                    Text(
+                        text = evento.categoria,
+                        color = colorCategoria
+                    )
+
+                    Text(
+                        text = evento.fecha,
+                        color = Color.LightGray
+                    )
+
+                    AnimatedVisibility(
+                        visible = mostrarDescripcion
+                    ) {
+                        Text(
+                            text = evento.descripcion,
+                            color = Color.LightGray,
+                            modifier = Modifier.padding(top = 8.dp)
+                        )
+                    }
+                }
+            }
+
+            AnimatedVisibility(
+                visible = modoCompacto,
+            ) {
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = evento.nombre,
+                        color = Color.White,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }
+
+            BotonFavorito(
+                onClick = clickFavorito,
+                estrella =
+                    if(estadoFavorito){
+                        "★"
+                    }else{
+                        "☆"
+                    }
+            )
 
             Text(
                 text = "›",

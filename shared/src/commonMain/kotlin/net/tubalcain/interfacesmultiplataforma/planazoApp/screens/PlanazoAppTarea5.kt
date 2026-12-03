@@ -44,11 +44,7 @@ import net.tubalcain.interfacesmultiplataforma.planazoApp.components.EventoCard
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.PanelContenido
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.ResumenCategoria
 import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploAnimacion
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploClickable
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploCombinedClickable
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploModifiers
 import net.tubalcain.interfacesmultiplataforma.planazoApp.logic.contarEventosPorCategoria
-import net.tubalcain.interfacesmultiplataforma.planazoApp.logic.filtrarEventos
 import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
 import net.tubalcain.interfacesmultiplataforma.planazoApp.theme.PlanazoTheme
 
@@ -116,14 +112,19 @@ fun PlanazoAppTarea5() {
     var inscrito by remember { mutableStateOf(false) }
 
     // FILTRADO
-
+    val eventosFiltrados = eventos.filter { evento ->
+        evento.nombre.contains(busqueda, ignoreCase = true) &&
+                (categoriaElegida == "Todos" ||
+                        evento.categoria == categoriaElegida)
+    }
+/* Filtrar eventos fue borrado en un commit posterior
     val eventosFiltrados = filtrarEventos(
         eventos = eventos,
         busqueda = busqueda,
         categoriaElegida = categoriaElegida
     )
 
-
+*/
     // SNACKBAR
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -307,7 +308,7 @@ fun PlanazoAppTarea5() {
                                 .fillMaxWidth()
                         )
                     }
-
+                    /*
                     item {
                         EjemploModifiers()
                     }
@@ -320,6 +321,7 @@ fun PlanazoAppTarea5() {
                             EjemploCombinedClickable()
                         }
                     }
+                    */
 
                     item {
                         PanelContenido(
@@ -351,7 +353,9 @@ fun PlanazoAppTarea5() {
                                 nombre = ""
                                 correo = ""
                                 inscrito = false
-                            }
+                            },
+                            clickFavorito = { },
+                            estadoFavorito = false,
                         )
                     }
 

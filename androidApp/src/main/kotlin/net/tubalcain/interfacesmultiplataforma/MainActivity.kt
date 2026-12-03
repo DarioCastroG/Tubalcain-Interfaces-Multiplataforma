@@ -7,11 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import net.tubalcain.interfacesmultiplataforma.planazoApp.screens.PlanazoApp
-<<<<<<< HEAD
-import net.tubalcain.interfacesmultiplataforma.planazoApp.screens.PlanazoAppTarea5
-=======
-import net.tubalcain.interfacesmultiplataforma.planazoApp.screens.PlanazoAppTarea4
->>>>>>> Tarea4
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,11 +15,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-<<<<<<< HEAD
-            PlanazoAppTarea5()
-=======
-            PlanazoAppTarea4()
->>>>>>> Tarea4
+            PlanazoApp()
         }
     }
 }

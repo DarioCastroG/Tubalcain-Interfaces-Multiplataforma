@@ -44,10 +44,6 @@ import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoH
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoVertical
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.EventoCard
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.PanelContenido
-<<<<<<< HEAD
-import net.tubalcain.interfacesmultiplataforma.planazoApp.logic.filtrarEventos
-=======
->>>>>>> Tarea4
 import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
 import net.tubalcain.interfacesmultiplataforma.planazoApp.theme.PlanazoTheme
 
@@ -116,20 +112,17 @@ fun PlanazoApp() {
     var errorCorreo by remember { mutableStateOf(false) }
 
     // FILTRADO
-<<<<<<< HEAD
+    /*
     val eventosFiltrados = filtrarEventos(
         eventos = eventos,
         busqueda = busqueda,
         categoriaElegida = categoriaElegida
-    )
-
-=======
+    )*/
     val eventosFiltrados = eventos.filter { evento ->
         evento.nombre.contains(busqueda, ignoreCase = true) &&
                 (categoriaElegida == "Todos" ||
                         evento.categoria == categoriaElegida)
     }
->>>>>>> Tarea4
 
     // SNACKBAR
     val snackbarHostState = remember { SnackbarHostState() }
@@ -281,7 +274,6 @@ fun PlanazoApp() {
                         )
                     }
 
-<<<<<<< HEAD
                     /*item {
                         EjemploModifiers()
                     }*/
@@ -294,9 +286,6 @@ fun PlanazoApp() {
                             EjemploCombinedClickable()
                         }
                     }*/
-=======
-
->>>>>>> Tarea4
 
                     /* item {
                          PanelContenido(

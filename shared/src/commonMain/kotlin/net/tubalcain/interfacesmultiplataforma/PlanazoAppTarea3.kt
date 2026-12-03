@@ -299,7 +299,9 @@ fun PlanazoAppTarea3() {
                                     nombre = ""
                                     correo = ""
                                     inscrito = false
-                                }
+                                },
+                                clickFavorito = {},
+                                estadoFavorito = false
                             )
                         }
                     }

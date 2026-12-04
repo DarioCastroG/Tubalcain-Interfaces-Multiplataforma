@@ -4,6 +4,7 @@ package net.tubalcain.interfacesmultiplataforma.planazoApp.components
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -47,6 +49,10 @@ fun EventoCard(
             .fillMaxWidth()
             .animateContentSize(),
         onClick = onClick,
+            .clickable(
+                onClickLabel = "Abrir detalles de ${evento.nombre}",
+                onClick = onClick
+            ),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
             containerColor =
@@ -66,6 +72,7 @@ fun EventoCard(
             Text(
                 text = evento.emoji,
                 fontSize = 36.sp
+                modifier = Modifier.clearAndSetSemantics {}
             )
             //Si está en modo compacto, el resto de parámetros permanecen ocultos
             AnimatedVisibility(

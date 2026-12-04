@@ -47,8 +47,7 @@ fun EventoCard(
         modifier = modifier
             .widthIn(max = 850.dp)
             .fillMaxWidth()
-            .animateContentSize(),
-        onClick = onClick,
+            .animateContentSize()
             .clickable(
                 onClickLabel = "Abrir detalles de ${evento.nombre}",
                 onClick = onClick
@@ -71,7 +70,7 @@ fun EventoCard(
         ) {
             Text(
                 text = evento.emoji,
-                fontSize = 36.sp
+                fontSize = 36.sp,
                 modifier = Modifier.clearAndSetSemantics {}
             )
             //Si está en modo compacto, el resto de parámetros permanecen ocultos

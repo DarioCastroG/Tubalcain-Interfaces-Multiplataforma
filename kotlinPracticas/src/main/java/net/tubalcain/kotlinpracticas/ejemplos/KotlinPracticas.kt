@@ -1,4 +1,6 @@
-package net.tubalcain.kotlinpracticas
+package net.tubalcain.kotlinpracticas.ejemplos
+
+import net.tubalcain.kotlinpracticas.clearConsole
 
 
 fun main() {

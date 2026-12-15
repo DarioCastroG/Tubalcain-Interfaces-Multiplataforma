@@ -21,7 +21,7 @@ fun multiplicar(
     return factorUno*factorDos
 }
 
-fun division(
+fun dividir(
     dividendo : Double,
     divisor : Double
 ) : Double? {

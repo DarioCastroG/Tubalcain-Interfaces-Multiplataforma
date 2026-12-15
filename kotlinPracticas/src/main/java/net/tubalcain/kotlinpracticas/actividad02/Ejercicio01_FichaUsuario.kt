@@ -1,6 +1,8 @@
 package net.tubalcain.kotlinpracticas.actividad02
 
 fun main(){
+    //Ejercicio 1
+
     //Variables declaradas con tipos y valores definidos
     val nombre : String = "Ernesto"
     val edad : Int = 20
@@ -22,4 +24,42 @@ fun main(){
     println("$numeroMutable")
     numeroMutable += 5
     println("$numeroMutable")
+
+    //Ejercicio 2
+    val numeroUno = 10.0
+    val numeroDos = 4.0
+    print("Número uno: $numeroUno y número 2: $numeroDos")
+    //Operaciones de la calculadora:
+    println("Suma de los dos números: "+sumar(numeroUno,numeroDos))
+    println("Resta de los dos números: "+restar(numeroUno, numeroDos))
+    println("Multiplicación de los dos números: "+multiplicar(numeroUno,numeroDos))
+    println("División de los dos números: "+dividir(numeroUno,numeroDos))
+    //Revisión de lo que pasa si no hay número
+    val divisionEntreCero = if(dividir(numeroUno,0.0)!=null){
+        dividir(numeroUno,0.0)
+    }else{
+        "Alerta: no se puede dividir entre 0.0 " +
+                "\nResultado de la división sin ningún filtro: " +dividir(numeroUno,0.0)
+    }
+    println("División de un número entre 0: $divisionEntreCero")
+    println("Resultado de la división sin ningún filtro: "+dividir(numeroUno,0.0))
+
+    //Ejercicio 3
+    val listaNotas = listOf(4.9, 5.0, 7.0, 9.0, 10.0, 11.0)
+    for (nota in listaNotas){
+        println("Nota: $nota | Calificación: "+clasificarNotas(nota)+
+                " | ¿Está aprobada? "+if(estaAprobada(nota)){"Si"}else {"No"})
+    }
+
+    //Ejercicio 4
+    //Lambda para revisar si un número es positivo
+    val lambaPositivos : (Int) -> Boolean = {numero ->
+        numero > 0
+    }
+    //Lambda para revisar si un número es par
+    val lambaPares : (Int) -> Boolean = {numero ->
+        numero%2 == 0
+    }
+
+
 }

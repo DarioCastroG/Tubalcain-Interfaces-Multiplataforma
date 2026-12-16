@@ -7,10 +7,10 @@ fun clasificarNotas(
     var resultado = "Pendiente de clasificar"
     //Reviso el valor de la nota y su clasificación correspondiente
     resultado = when {
-        0<= nota && nota < 5 -> "Suspenso"
-        5<= nota && nota < 6 -> "Suficiente"
-        6<= nota && nota < 7 -> "Bien"
-        7<= nota && nota < 9-> "Notable"
+        0.0<= nota && nota < 5.0 -> "Suspenso"
+        5.0<= nota && nota < 6.0 -> "Suficiente"
+        6.0<= nota && nota < 7.0 -> "Bien"
+        7.0<= nota && nota < 9.0-> "Notable"
         nota in 9.0..10.0 -> "Sobresaliente"
         //Si la nota no entra en ninguna de las categorías anteriores, no es válida
         else -> "Nota no válida"

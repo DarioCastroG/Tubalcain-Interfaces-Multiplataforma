@@ -1,5 +1,12 @@
 package net.tubalcain.kotlinpracticas.actividad02
 
+data class Usuario(
+    val nombre : String,
+    val edad : Int,
+    val alturaMetros : Double,
+    val estudiaProgramacion : Boolean,
+)
+
 fun main(){
     //Ejercicio 1
 
@@ -24,6 +31,13 @@ fun main(){
     println("$numeroMutable")
     numeroMutable += 5
     println("$numeroMutable")
+
+    val usuarioUno = Usuario(nombre,edad,alturaMetros,estudiaProgramacion)
+    println(usuarioUno)
+    val usuarioDos = usuarioUno.copy(nombre = "Ernesto", alturaMetros = 1.81)
+    println(usuarioDos)
+
+    println("¿Son los dos usuarios iguales?: "+(usuarioUno==usuarioDos))
 
     //Ejercicio 2
     val numeroUno = 10.0

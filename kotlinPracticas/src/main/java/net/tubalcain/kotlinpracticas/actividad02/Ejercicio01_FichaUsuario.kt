@@ -67,13 +67,16 @@ fun main(){
 
     //Ejercicio 4
     //Lambda para revisar si un número es positivo
-    val lambaPositivos : (Int) -> Boolean = {numero ->
+    val lambdaPositivos : (Int) -> Boolean = {numero ->
         numero > 0
     }
     //Lambda para revisar si un número es par
-    val lambaPares : (Int) -> Boolean = {numero ->
+    val lambdaPares : (Int) -> Boolean = {numero ->
         numero%2 == 0
     }
-
+    //Traigo la lista del ejercicio 4
+    println("Lista de numeros: $listaNumeros")
+    println("Cantidad de números positivos en la lista: "+analizarNumeros(listaNumeros,lambdaPositivos))
+    println("Cantidad de números pares en la lista: "+analizarNumeros(listaNumeros,lambdaPares))
 
 }

@@ -1,6 +1,6 @@
 package net.tubalcain.kotlinpracticas.actividad02
 
-val listaNumeros = listOf(3, -4, 0, 5, -1, 6)
+val listaNumeros = listOf(3, -4, 0, 5, -1, 6, 2, -3)
 
 fun analizarNumeros(
     lista : List<Int>,

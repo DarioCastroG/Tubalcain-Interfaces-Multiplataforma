@@ -15,7 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun ComponentePadre(){
+fun ComponentePrincipal(){
     Column(
         modifier = Modifier.fillMaxSize()
             .background(Color(0x008080))

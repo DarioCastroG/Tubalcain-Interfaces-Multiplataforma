@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            Contador()
+            ComponentePadre()
         }
     }
 }
@@ -26,6 +26,6 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    Contador()
+    ComponentePadre()
 }
 

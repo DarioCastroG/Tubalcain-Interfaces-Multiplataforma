@@ -27,6 +27,6 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    Contador()
+    ComponentePadre()
 }
 

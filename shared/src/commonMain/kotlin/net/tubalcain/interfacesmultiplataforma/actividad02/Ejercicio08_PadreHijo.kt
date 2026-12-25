@@ -1,12 +1,26 @@
 package net.tubalcain.interfacesmultiplataforma.actividad02
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 @Composable
-fun ComponentePadre(
-    estaActivo : Boolean = false
-){
+fun ComponentePadre(){
+    var estaActivo by remember{mutableStateOf(false)}
+    Column(){
+        Text(if(estaActivo)
+                "Opción activada"
+            else
+                "Opción desactivada")
 
+        ComponenteHijo(estaActivo, {estaActivo=!estaActivo})
+
+    }
 }
 
 @Composable
@@ -15,4 +29,10 @@ fun ComponenteHijo(
     respuesta : () -> Unit
 ){
 
+    Button(onClick = respuesta){
+        Text(if(estado)
+                "Pulsar para desactivar la opción"
+            else
+                "Pulsar para activar la opción")
+    }
 }

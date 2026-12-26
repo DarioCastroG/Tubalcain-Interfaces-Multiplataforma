@@ -9,9 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import net.tubalcain.interfacesmultiplataforma.actividad02.ComponentePadre
 import net.tubalcain.interfacesmultiplataforma.actividad02.ComponentePrincipal
 import net.tubalcain.interfacesmultiplataforma.actividad02.Contador
-import net.tubalcain.interfacesmultiplataforma.actividad02.MostrarVideojuego
-import net.tubalcain.interfacesmultiplataforma.actividad02.Videojuego
-import net.tubalcain.interfacesmultiplataforma.actividad02.listaVideojuegos
+import net.tubalcain.interfacesmultiplataforma.actividad02.MostrarLista
 
 
 import net.tubalcain.interfacesmultiplataforma.actividad04.ChristmasFest
@@ -21,7 +19,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            ComponentePrincipal()
+            MostrarLista()
         }
     }
 }
@@ -29,6 +27,6 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    ComponentePrincipal()
+    MostrarLista()
 }
 

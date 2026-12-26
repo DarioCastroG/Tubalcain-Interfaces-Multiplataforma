@@ -1,11 +1,17 @@
 package net.tubalcain.interfacesmultiplataforma.actividad02
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 
 data class Videojuego(
     val titulo : String,
@@ -41,7 +47,7 @@ fun MostrarVideojuego(
     videojuego: Videojuego
 ){
 
-    Card(){
+    Card(modifier = Modifier.padding(12.dp)){
         Column(){
             Row(){
                 Text("Título: ")
@@ -58,6 +64,16 @@ fun MostrarVideojuego(
                     else
                         "No")
             }
+        }
+    }
+}
+
+@Composable
+fun MostrarLista(){
+    LazyColumn(modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Center){
+        items(listaVideojuegos){ videojuego ->
+            MostrarVideojuego(videojuego)
         }
     }
 }

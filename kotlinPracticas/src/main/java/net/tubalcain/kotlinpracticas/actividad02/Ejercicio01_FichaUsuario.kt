@@ -34,7 +34,7 @@ fun main(){
 
     val usuarioUno = Usuario(nombre,edad,alturaMetros,estudiaProgramacion)
     println(usuarioUno)
-    val usuarioDos = usuarioUno.copy(nombre = "Ernesto", alturaMetros = 1.81)
+    val usuarioDos = usuarioUno.copy(nombre = "Juan", alturaMetros = 1.81)
     println(usuarioDos)
 
     println("¿Son los dos usuarios iguales?: "+(usuarioUno==usuarioDos))

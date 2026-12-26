@@ -1,6 +1,8 @@
 package net.tubalcain.interfacesmultiplataforma.actividad02
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Card
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,26 +40,24 @@ val listaVideojuegos = listOf(
 fun MostrarVideojuego(
     videojuego: Videojuego
 ){
-    val estaDisponible : (String) -> String = {
-        if(videojuego.disponibilidad) {
-            "Sí"
-        }else{
-            "No"
-        }
-    }
 
     Card(){
-        Box(){
-            Text("Título: ")
-            Text(videojuego.titulo)
-        }
-        Box(){
-            Text("Descripción: ")
-            Text(videojuego.descripcion)
-        }
-        Box(){
-            Text("¿Está disponible:")
-            Text("$estaDisponible")
+        Column(){
+            Row(){
+                Text("Título: ")
+                Text(videojuego.titulo)
+            }
+            Row(){
+                Text("Descripción: ")
+                Text(videojuego.descripcion)
+            }
+            Row(){
+                Text("¿Está disponible?:")
+                Text(if(videojuego.disponibilidad)
+                        "Sí"
+                    else
+                        "No")
+            }
         }
     }
 }

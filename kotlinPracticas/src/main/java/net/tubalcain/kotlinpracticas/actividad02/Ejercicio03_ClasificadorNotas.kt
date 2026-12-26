@@ -33,3 +33,11 @@ fun estaAprobada(
         return true
     }
 }
+
+fun main(){
+    val listaNotas = listOf(4.9, 5.0, 7.0, 9.0, 10.0, 11.0)
+    for (nota in listaNotas){
+        println("Nota: $nota | Calificación: "+clasificarNotas(nota)+
+                " | ¿Está aprobada? "+if(estaAprobada(nota)){"Si"}else {"No"})
+    }
+}

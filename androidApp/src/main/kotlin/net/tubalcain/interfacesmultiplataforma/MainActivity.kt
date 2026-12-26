@@ -21,8 +21,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            for(videojuego in listaVideojuegos)
-                MostrarVideojuego(videojuego)
+            ComponentePrincipal()
         }
     }
 }

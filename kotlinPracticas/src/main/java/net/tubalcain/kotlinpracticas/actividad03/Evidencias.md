@@ -4,6 +4,7 @@
   a mayúsculas si no es nula. En caso de recibir null, devuelve
   la cadena "Sin ciudad"
   - Caso 1. revisarCiudad("Tarazona")
+<<<<<<< HEAD
     - Resultado esperado: "TARAZONA"
     - Resultado real: "TARAZONA"
     - Al introducir un String la función crea una cadena a partir de esa 
@@ -38,3 +39,7 @@
   - Dentro de la lista no había ningún elemento que tuviera de nombre Luz, por lo que en vez de
   asignar una lista vacía, convierte el resultado en un String que le indica al usuario que no se
   encontró la canción.
+=======
+  - Caso 2. revisarCiudad(null)
+# Reto 2:
+>>>>>>> 746ed34a40ed63b4b5fa0af95439b020591dc81c

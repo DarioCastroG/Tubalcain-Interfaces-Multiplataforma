@@ -24,11 +24,7 @@ fun main() {
     println("Canciones con más de 200s: $seleccion")
     //Transformación
     val transformacion = canciones.map { cancion -> cancion.titulo}
-<<<<<<< HEAD
     println("Títulos de las canciones: $transformacion")
-=======
-    println("Títulos de las canciones: $seleccion")
->>>>>>> 746ed34a40ed63b4b5fa0af95439b020591dc81c
     //Buscar en la lista una canción llamada "Luz"
     val busqueda = canciones.filter{cancion -> cancion.titulo == "Luz"}
 
@@ -38,10 +34,5 @@ fun main() {
     }else{
         busqueda
     }
-
-<<<<<<< HEAD
     println("Canción que se llame 'Luz': $resultado")
-=======
-    println("Canción que se llame Luz: $resultado")
->>>>>>> 746ed34a40ed63b4b5fa0af95439b020591dc81c
 }

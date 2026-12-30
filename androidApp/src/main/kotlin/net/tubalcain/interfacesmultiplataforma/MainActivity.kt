@@ -6,16 +6,20 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import net.tubalcain.interfacesmultiplataforma.planazoApp.screens.PlanazoApp
+import net.tubalcain.interfacesmultiplataforma.actividad02.ComponentePadre
+import net.tubalcain.interfacesmultiplataforma.actividad02.ComponentePrincipal
+import net.tubalcain.interfacesmultiplataforma.actividad02.Contador
+import net.tubalcain.interfacesmultiplataforma.actividad02.MostrarLista
 
+
+import net.tubalcain.interfacesmultiplataforma.actividad04.ChristmasFest
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-
         setContent {
-            PlanazoApp()
+            MostrarLista()
         }
     }
 }
@@ -23,6 +27,6 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-//    RegisterScreen()
+    MostrarLista()
 }
 

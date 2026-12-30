@@ -1,4 +1,6 @@
-package net.tubalcain.kotlinpracticas
+package net.tubalcain.kotlinpracticas.ejemplos
+
+import net.tubalcain.kotlinpracticas.clearConsole
 
 
 fun main() {
@@ -29,7 +31,6 @@ fun ejemplo02() {
     val repetidor = true
     val curso = 4
 
-
     // 2 caminos, A o B
     if (peso > 80) {
         println("Peso supera la media")
@@ -59,8 +60,4 @@ fun ejemplo02() {
     for(i in 1..5) {
         println("Contador = $i")
     }
-
-
-
 }
-

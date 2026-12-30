@@ -42,6 +42,7 @@ import net.tubalcain.interfacesmultiplataforma.planazoApp.components.BuscadorEve
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.CategoriaChip
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoHorizontal
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoVertical
+import net.tubalcain.interfacesmultiplataforma.planazoApp.components.EstadoVacioEventos
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.EventoCard
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.PanelContenido
 import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
@@ -98,6 +99,11 @@ fun PlanazoApp() {
     var busqueda by remember { mutableStateOf("") }
     var categoriaElegida by remember { mutableStateOf("Todos") }
     var mostrarDescripciones by remember { mutableStateOf(false) }
+    val hayFiltrosActivos = busqueda.isNotBlank() || categoriaElegida != "Todos"
+    val limpiarFiltros: () -> Unit = {
+        busqueda = ""
+        categoriaElegida = "Todos"
+    }
 
     // NAVEGACIÓN
     var pantalla by remember { mutableStateOf("lista") }
@@ -241,12 +247,9 @@ fun PlanazoApp() {
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            BotonLimpiarFiltros(
-                                onClick = {
-                                    busqueda = ""
-                                    categoriaElegida = "Todos"
-                                }
-                            )
+                            if (hayFiltrosActivos) {
+                                BotonLimpiarFiltros(onClick = limpiarFiltros)
+                            }
 
                             Button(
                                 onClick = {
@@ -326,9 +329,9 @@ fun PlanazoApp() {
 
                     if (eventosFiltrados.isEmpty()) {
                         item {
-                            Text(
-                                "No se encontraron eventos",
-                                color = Color.LightGray
+                            EstadoVacioEventos(
+                                tieneBusqueda = busqueda.isNotBlank(),
+                                onLimpiarFiltros = limpiarFiltros
                             )
                         }
                     }

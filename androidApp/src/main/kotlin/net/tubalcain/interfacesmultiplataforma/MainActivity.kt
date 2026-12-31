@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            MostrarLista()
+            ChristmasFest()
         }
     }
 }
@@ -27,6 +27,6 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    MostrarLista()
+    ChristmasFest()
 }
 

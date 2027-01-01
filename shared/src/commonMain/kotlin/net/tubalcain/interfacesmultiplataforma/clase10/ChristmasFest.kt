@@ -1,4 +1,4 @@
-package net.tubalcain.interfacesmultiplataforma.actividad04
+package net.tubalcain.interfacesmultiplataforma.clase10
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions

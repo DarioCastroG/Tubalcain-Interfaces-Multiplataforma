@@ -32,8 +32,17 @@ fun ChristmasFest() {
                 Text("Total: ${numero.toLong() * PRECIO} €", fontSize = 11.sp)
                 Row {
                     Button(onClick = {
-                        reserva = Reserva(nombre, numero)
-                        estado = if (numero == 0) "Error 001" else ""
+                        if (numero <= 0) {
+                            estado = "Error 001. No puedes comprar una cantidad negativa o nula de entradas."
+                        } else if (nombre.trim().length<=2) {
+                            estado = "Error 002. Debe escribir un nombre con al menos 2 letras."
+                        } else if (numero > 6){
+                            estado = "Error 003. Sólo se pueden comprar hasta 6 entradas por "
+                        }else{
+                            //Si no tiene ningún error, reserva
+                            reserva = Reserva(nombre, numero)
+                            estado = "Reserva completada"
+                        }
                     }) { Text("OK") }
                     Button(onClick = {
                         reserva = null
@@ -42,7 +51,10 @@ fun ChristmasFest() {
                         estado = ""
                     }) { Text("X") }
                 }
-                Text(estado, color = Color.Red)
+                if (reserva == null)
+                    Text(estado, color = Color.Red)
+                else
+                    Text(estado, color = Color.Green)
                 if (reserva != null) Text("●", color = Color.Green)
             }
         }

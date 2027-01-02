@@ -37,7 +37,7 @@ fun ChristmasFest() {
                         } else if (nombre.trim().length<=2) {
                             estado = "Error 002. Debe escribir un nombre con al menos 2 letras."
                         } else if (numero > 6){
-                            estado = "Error 003. Sólo se pueden comprar hasta 6 entradas por "
+                            estado = "Error 003. Sólo se pueden comprar hasta 6 entradas por reserva"
                         }else{
                             //Si no tiene ningún error, reserva
                             reserva = Reserva(nombre, numero)
@@ -55,7 +55,13 @@ fun ChristmasFest() {
                     Text(estado, color = Color.Red)
                 else
                     Text(estado, color = Color.Green)
-                if (reserva != null) Text("●", color = Color.Green)
+                if (reserva != null)
+                    Text("●", color = Color.Green)
+                //Como medida de accesibilidad, añado un emoji de prohibido en caso de que haya un error
+                //para dejar en claro que es la reserva no se hizo.
+                else if (reserva == null && estado.length>1) {
+                    Text("\uD83D\uDEAB", color = Color.Red)
+                }
             }
         }
     }
